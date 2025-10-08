@@ -13,7 +13,15 @@ public class Mapa {
      */
     public int getNumeroTerritorios() {
         int n = 0;
-        // TODO: getNumeroTerritorios
+        if (t1 == null) {
+            n++;
+        } else if (t2 == null) {
+            n++;
+        } else if (t3 == null) {
+            n++;
+        } else if (t4 == null) {
+            n++;
+        }
         return n;
     }
 
@@ -22,7 +30,15 @@ public class Mapa {
      * @param t Territorio a añadir
      */
     public void add(Territorio t) {
-        // TODO: add
+        if (t1 == null) {
+            t1 = t;
+        } else if (t2 == null) {
+            t2 = t;
+        } else if (t3 == null) {
+            t3 = t;
+        } else if (t4 == null) {
+            t4 = t;
+        }
     }
 
     /**
@@ -33,8 +49,18 @@ public class Mapa {
      * @return Territorio o null si no existe
      */
     public Territorio getTerritorio(int num) {
-        // TODO: getTerritorio(num)
-        return null;
+        switch (num) {
+            case 1:
+                return t1;
+            case 2:
+                return t2;
+            case 3:
+                return t3;
+            case 4:
+                return t4;
+            default:
+                return null;
+        }
     }
 
     /**
@@ -44,7 +70,10 @@ public class Mapa {
      * @return Territorio o null si no existe
      */
     public Territorio getTerritorio(String nombre) {
-        // TODO: getTerritorio(nombre)
+        if (t1 != null && nombre.equalsIgnoreCase(t1.getNombre())) { return t1; }
+        if (t2 != null && nombre.equalsIgnoreCase(t2.getNombre())) { return t2; }
+        if (t3 != null && nombre.equalsIgnoreCase(t3.getNombre())) { return t3; }
+        if (t4 != null && nombre.equalsIgnoreCase(t4.getNombre())) { return t4; }
         return null;
     }
 
@@ -53,9 +82,12 @@ public class Mapa {
      * @return String con el XML del mapa
      */
     public String toXml() {
-        String s = "";
-        // TODO: toXml
-        s += "";
+        String s = "<mapa>\n";
+        if (t1 != null) s += t1.toXml();
+        if (t2 != null) s += t2.toXml();
+        if (t3 != null) s += t3.toXml();
+        if (t4 != null) s += t4.toXml();
+        s += "</mapa>\n";
         return s;
     }
 

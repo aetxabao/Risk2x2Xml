@@ -23,7 +23,39 @@ public class Jugadas {
      * @param ataque Ataque a añadir
      */
     public void addAtaque(Ataque ataque) {
-        // TODO: addAtaque
+        contador++;
+        switch (contador) {
+            case 1:
+                ataque1 = ataque;
+                break;
+            case 2:
+                ataque2 = ataque;
+                break;
+            case 3:
+                ataque3 = ataque;
+                break;
+            case 4:
+                ataque4 = ataque;
+                break;
+            case 5:
+                ataque5 = ataque;
+                break;
+            case 6:
+                ataque6 = ataque;
+                break;
+            case 7:
+                ataque7 = ataque;
+                break;
+            case 8:
+                ataque8 = ataque;
+                break;
+            case 9:
+                ataque9 = ataque;
+                break;
+            case 10:
+                ataque10 = ataque;
+                break;
+        }
     }
 
     /**
@@ -31,8 +63,7 @@ public class Jugadas {
      * @return Número de ataques realizados
      */
     public int cuantosAtaques() {
-        // TODO: cuantosAtaques
-        return 0;
+        return contador;
     }
 
     /**
@@ -40,8 +71,18 @@ public class Jugadas {
      * @return String con el XML de las jugadas
      */
     public String toXml() {
-        String s = "";
-        // TODO: toXml
+        String s = "<jugadas>\n";
+        if (ataque1 != null) s += ataque1.toXml();
+        if (ataque2 != null) s += ataque2.toXml();
+        if (ataque3 != null) s += ataque3.toXml();
+        if (ataque4 != null) s += ataque4.toXml();
+        if (ataque5 != null) s += ataque5.toXml();
+        if (ataque6 != null) s += ataque6.toXml();
+        if (ataque7 != null) s += ataque7.toXml();
+        if (ataque8 != null) s += ataque8.toXml();
+        if (ataque9 != null) s += ataque9.toXml();
+        if (ataque10 != null) s += ataque10.toXml();
+        s += "</jugadas>\n";
         return s;
     }
 

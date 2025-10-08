@@ -11,7 +11,9 @@ public class Territorio {
      * @param nombre Del territorio
      */
     public Territorio(String nombre) {
-        // TODO: Territorio(nombre)
+        this.nombre = nombre;
+        this.propietario = 0;
+        this.ejercitos = 0;
     }
 
     /**
@@ -21,7 +23,9 @@ public class Territorio {
      * @param ejercitos Número de ejércitos en el territorio
      */
     public Territorio(String nombre, int propietario, int ejercitos) {
-        // TODO: Territorio(nombre,propietario,ejercitos)
+        this.nombre = nombre;
+        this.propietario = propietario;
+        this.ejercitos = ejercitos;
     }
 
     // region getters y setters
@@ -58,15 +62,17 @@ public class Territorio {
      * @param n Número de ejércitos a restar
      */
     public void pierdeEjercitos(int n) {
-        // TODO: pierdeEjercitos
+        ejercitos -= n;
+        if (ejercitos < 0) {
+            ejercitos = 0;
+        }
     }
 
     /**
      * Comprobación de si el territorio tiene ejércitos
      */
     public boolean tieneEjercitos() {
-        // TODO: tieneEjercitos
-        return false;
+        return ejercitos > 0;
     }
 
     /**
@@ -74,8 +80,11 @@ public class Territorio {
      * @return String con el XML
      */
     public String toXml() {
-        String s = "";
-        // TODO: toXml
+        String s = "<territorio>\n";
+        s += "<nombre>" + nombre + "</nombre>\n";
+        s += "<propietario>" + propietario + "</propietario>\n";
+        s += "<ejercitos>" + ejercitos + "</ejercitos>\n";
+        s += "</territorio>\n";
         return s;
     }
 

@@ -12,7 +12,8 @@ public class Jugadores {
      * @param player2 Jugador 2
      */
     public Jugadores(Jugador player1, Jugador player2) {
-        // TODO: Jugadores
+        jugador1 = player1;
+        jugador2 = player2;
     }
 
     /**
@@ -21,7 +22,12 @@ public class Jugadores {
      * @param jugador Jugador a asignar
      */
     public void setJugador(int pos, Jugador jugador) {
-        // TODO: setJugador
+        if (pos==1) {
+            jugador1 = jugador;
+        }
+        if (pos==2) {
+            jugador2 = jugador;
+        }
     }
 
     /**
@@ -30,7 +36,12 @@ public class Jugadores {
      * @return Jugador o null si no existe
      */
     public Jugador getJugador(int id) {
-        // TODO: getJugador
+        if (jugador1 != null && jugador1.getId() == id) {
+            return jugador1;
+        }
+        if (jugador2 != null && jugador2.getId() == id) {
+            return jugador2;
+        }
         return null;
     }
 
@@ -39,8 +50,10 @@ public class Jugadores {
      * @return String con el XML de los jugadores
      */
     public String toXml() {
-        String s = "";
-        // TODO: toXml
+        String s = "<jugadores>\n";
+        if (jugador1 != null) { s+= jugador1.toXml();}
+        if (jugador2 != null) { s+= jugador2.toXml();}
+        s += "</jugadores>\n";
         return s;
     }
 

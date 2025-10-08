@@ -11,18 +11,17 @@ public class Tirada {
      * @param numDadosDefensor Número de dados del defensor (1 o 2)
      */
     public Tirada(int numDadosAtacante, int numDadosDefensor) {
-        // TODO: Tirada
+        dadosAtacante = new Dados(numDadosAtacante);
+        dadosDefensor = new Dados(numDadosDefensor);
     }
 
     // region getters y setters
     public Dados getDadosAtacante() {
-        // TODO: getDadosAtacante
-        return null;
+        return dadosAtacante;
     }
 
     public Dados getDadosDefensor() {
-        // TODO: getDadosDefensor
-        return null;
+        return dadosDefensor;
     }
     // endregion
 
@@ -31,8 +30,7 @@ public class Tirada {
      * @return Número de dados en los que gana el atacante
      */
     public int cuantosGanaAtacante() {
-        // TODO: cuantosGanaAtacante
-        return 0;
+        return dadosAtacante.gana(dadosDefensor);
     }
 
     /**
@@ -40,8 +38,10 @@ public class Tirada {
      * @return Número de dados en los que pierde el atacante
      */
     public int cuantosPierdeAtacante() {
-        // TODO: cuantosPierdeAtacante
-        return 0;
+        int n = dadosDefensor.cuantosValores();
+        int g = cuantosGanaAtacante();
+        int p = n - g;
+        return p;
     }
 
     /**
@@ -49,8 +49,10 @@ public class Tirada {
      * @return String con el XML de la tirada
      */
     public String toXml() {
-        String s = "";
-        // TODO: toXml
+        String s = "<tirada>\n";
+        s += dadosAtacante.toXml();
+        s += dadosDefensor.toXml();
+        s += "</tirada>\n";
         return s;
     }
 
@@ -62,7 +64,8 @@ public class Tirada {
      */
     public String toString() {
         String s = "";
-        // TODO: toString
+        s += dadosAtacante.toString() + '\n';
+        s += dadosDefensor.toString() + '\n';
         return s;
     }
 

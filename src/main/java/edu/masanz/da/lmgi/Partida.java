@@ -23,23 +23,25 @@ public class Partida {
     public Partida(Jugadores players, Mapa map) {
         LocalDate hoy = LocalDate.now();
         LocalTime ahora = LocalTime.now();
-        // TODO: Partida
+        fecha = hoy.toString();
+        horaIni = ahora.toString();
+        jugadores = players;
+        mapa = map;
+        mapaIniXml = mapa.toXml();
+        jugadas = new Jugadas();
     }
 
     // region getters y setters
     public Jugador getJugador(int id) {
-        // TODO: getJugador
-        return null;
+        return jugadores.getJugador(id);
     }
 
     public Mapa getMapa() {
-        // TODO: getMapa
-        return null;
+        return mapa;
     }
 
     public Jugadores getJugadores() {
-        // TODO: getJugadores
-        return null;
+        return jugadores;
     }
     // endregion
 
@@ -53,8 +55,12 @@ public class Partida {
      * [6] [2] <br/>
      */
     public Tirada ataca(String nombreTerritorioAtacante, String nombreTerritorioDefensor) {
-        // TODO: ataca
-        return null;
+        Territorio territorioAtacante = mapa.getTerritorio(nombreTerritorioAtacante);
+        Territorio territorioDefensor = mapa.getTerritorio(nombreTerritorioDefensor);
+        Ataque ataque = new Ataque(territorioAtacante, territorioDefensor);
+        Tirada tirada = ataque.ataca();
+        jugadas.addAtaque(ataque);
+        return tirada;
     }
 
     /**
@@ -63,8 +69,10 @@ public class Partida {
      * @return true si la partida ha terminado, false en caso contrario.
      */
     public boolean estaTerminada() {
-        // TODO: estaTerminada
-        return false;
+        int n = mapa.getNumeroTerritorios();
+        int cnt1 = cuantosTerritoriosSonDe(1);
+        int cnt2 = cuantosTerritoriosSonDe(2);
+        return cnt1 == n || cnt2 == n;
     }
 
     /**
@@ -74,7 +82,10 @@ public class Partida {
      */
     public int cuantosTerritoriosSonDe(int idJugador) {
         int n = 0;
-        // TODO: cuantosTerritoriosSonDe
+        if (mapa.getTerritorio(1).getPropietario() == idJugador) { n++; }
+        if (mapa.getTerritorio(2).getPropietario() == idJugador) { n++; }
+        if (mapa.getTerritorio(3).getPropietario() == idJugador) { n++; }
+        if (mapa.getTerritorio(4).getPropietario() == idJugador) { n++; }
         return n;
     }
 
@@ -83,8 +94,7 @@ public class Partida {
      * @return Número de ataques realizados en la partida.
      */
     public int cuantosAtaques() {
-        // TODO: cuantosAtaques
-        return 0;
+        return jugadas.cuantosAtaques();
     }
 
     /**
@@ -94,8 +104,17 @@ public class Partida {
     public String toXml() {
         LocalTime ahora = LocalTime.now();
         horaFin = ahora.toString();
-        String s = "<?xml version='1.0' encoding='UTF-8' ?>";
-        // TODO: toXml
+        String s = "<?xml version='1.0' encoding='UTF-8' ?>\n";
+        s += "<partida \n" +
+                "xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' \n" +
+                "xsi:noNamespaceSchemaLocation='partida.xsd' \n" +
+                "fecha='" + fecha + "' \n";
+        s += "horaIni='" + horaIni + "' \n";
+        s += "horaFin='" + horaFin + "'>\n";
+        s += jugadores.toXml();
+        s += mapaIniXml;
+        s += jugadas.toXml();
+        s += "</partida>";
         return s;
     }
 

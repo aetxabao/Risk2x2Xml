@@ -15,7 +15,9 @@ public class Dados {
      * Constructor que crea un objeto Dados sin valores (0, 0, 0).
      */
     public Dados() {
-        // TODO: Dados
+        v1 = 0;
+        v2 = 0;
+        v3 = 0;
     }
 
     /**
@@ -23,7 +25,15 @@ public class Dados {
      * @param n número de dados a lanzar (1, 2 o 3)
      */
     public Dados(int n) {
-        // TODO: Dados(n)
+        if (n > 0) {
+            tirarDado();
+        }
+        if (n > 1) {
+            tirarDado();
+        }
+        if (n > 2) {
+            tirarDado();
+        }
     }
 
     /**
@@ -33,14 +43,17 @@ public class Dados {
      * @param d3
      */
     public Dados(int d1, int d2, int d3) {
-        // TODO: Dados(d1,d2,d3)
+        if (d1>0) { meter(d1); }
+        if (d2>0) { meter(d2); }
+        if (d3>0) { meter(d3); }
     }
 
     /**
      * Lanza un dado y guarda su valor.
      */
     public void tirarDado() {
-        // TODO: tirarDado
+        int valor = (int)(Math.random()*6)+1;
+        meter(valor);
     }
 
 
@@ -49,7 +62,18 @@ public class Dados {
      * @param n número de dados a lanzar (1, 2 o 3)
      */
     public void tirarDados(int n) {
-        // TODO: tirarDados(n)
+        v1 = 0;
+        v2 = 0;
+        v3 = 0;
+        if (n > 0) {
+            tirarDado();
+        }
+        if (n > 1) {
+            tirarDado();
+        }
+        if (n > 2) {
+            tirarDado();
+        }
     }
 
     /**
@@ -60,8 +84,19 @@ public class Dados {
      * será: (0,0,0) -> (4,0,0) -> (6,4,0) -> (6,4,2)
      * @param v valor a meter (1..6)
      */
-    public void meter(int v ) {
-        // TODO: meter
+    public void meter( int v ) {
+        if (v1 < v) {
+            v3 = v2;
+            v2 = v1;
+            v1 = v;
+        }else {
+            if (v2 < v) {
+                v3 = v2;
+                v2 = v;
+            }else {
+                v3 = v;
+            }
+        }
     }
 
     /**
@@ -70,7 +105,9 @@ public class Dados {
      */
     public int cuantosValores() {
         int c = 0;
-        // TODO: cuantosValores
+        if (v1>0) { c++; }
+        if (v2>0) { c++; }
+        if (v3>0) { c++; }
         return c;
     }
 
@@ -84,7 +121,9 @@ public class Dados {
      */
     public int gana(Dados d2) {
         int n = 0;
-        // TODO: gana
+        if (v1 > d2.v1 && d2.v1 > 0) { n++; }
+        if (v2 > d2.v2 && d2.v2 > 0) { n++; }
+        if (v3 > d2.v3 && d2.v3 > 0) { n++; }
         return n;
     }
 
@@ -93,8 +132,11 @@ public class Dados {
      * @return cadena con la representación en XML
      */
     public String toXml() {
-        String s = "";
-        // TODO: toXml
+        String s = "<dados>\n";
+        if (v1>0) s += "<valor>" + v1 + "</valor>\n";
+        if (v2>0) s += "<valor>" + v2 + "</valor>\n";
+        if (v3>0) s += "<valor>" + v3 + "</valor>\n";
+        s += "</dados>\n";
         return s;
     }
 
@@ -107,7 +149,9 @@ public class Dados {
      */
     public String toString() {
         String s = "";
-        // TODO: toString
+        if (v1>0) s += "[" + v1 + "] ";
+        if (v2>0) s += "[" + v2 + "] ";
+        if (v3>0) s += "[" + v3 + "] ";
         return s;
     }
 

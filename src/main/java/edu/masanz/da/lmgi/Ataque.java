@@ -19,7 +19,10 @@ public class Ataque {
      * @param defensor Territorio defensor
      */
     public Ataque(Territorio atacante, Territorio defensor) {
-        // TODO: Ataque
+        idJugadorAtacante = atacante.getPropietario();
+        idJugadorDefensor = defensor.getPropietario();
+        territorioAtacante = atacante;
+        territorioDefensor = defensor;
     }
 
     /**
@@ -28,8 +31,7 @@ public class Ataque {
      * (puede ser null si no se ha atacado aún)
      */
     public Tirada getTirada() {
-        // TODO: getTirada
-        return null;
+        return tirada;
     }
 
     /**
@@ -42,8 +44,34 @@ public class Ataque {
      * @return Tirada resultado del ataque
      */
     public Tirada ataca() {
-        // TODO: ataca
-        return null;
+        int n1;
+        if (territorioAtacante.getEjercitos() > 2) {
+            n1 = 3;
+        } else if (territorioAtacante.getEjercitos() == 2) {
+            n1 = 2;
+        } else {
+            n1 = 1;
+        }
+        int n2;
+        if (territorioDefensor.getEjercitos() > 1) {
+            n2 = 2;
+        } else {
+            n2 = 1;
+        }
+        tirada = new Tirada(n1, n2);
+        int g = tirada.cuantosGanaAtacante();
+        int p = tirada.cuantosPierdeAtacante();
+        territorioAtacante.pierdeEjercitos(p);
+        territorioDefensor.pierdeEjercitos(g);
+        if (!territorioAtacante.tieneEjercitos()) {
+            territorioAtacante.setPropietario(territorioDefensor.getPropietario());
+            territorioAtacante.setEjercitos(1);
+        }
+        if (!territorioDefensor.tieneEjercitos()) {
+            territorioDefensor.setPropietario(territorioAtacante.getPropietario());
+            territorioDefensor.setEjercitos(1);
+        }
+        return tirada;
     }
 
     /**
@@ -51,9 +79,31 @@ public class Ataque {
      * @return String con el XML del ataque
      */
     public String toXml() {
-      String s  = "";
-      // TODO: toXml
+      String s  = "<ataque>\n";
+      s += accionXml("ataca", idJugadorAtacante, territorioAtacante.getNombre());
+      s += accionXml("defiende", idJugadorDefensor, territorioDefensor.getNombre());
+      if (tirada != null) {
+          s += tirada.toXml();
+      }
+      s += territorioAtacante.toXml();
+      s += territorioDefensor.toXml();
+      s += "</ataque>\n";
       return s;
+    }
+
+    /**
+     * Devuelve la representación en XML de una acción (ataca o defiende).
+     * @param accion Nombre de la acción (ataca o defiende)
+     * @param jugador Id del jugador que realiza la acción
+     * @param territorio Nombre del territorio sobre el que se realiza la acción
+     * @return String con el XML de la acción
+     */
+    private String accionXml(String accion, int jugador, String territorio) {
+        String s = "<" + accion + ">\n";
+        s += "<jugador>" + jugador + "</jugador>\n";
+        s += "<territorio>" + territorio + "</territorio>\n";
+        s += "</" + accion + ">\n";
+        return s;
     }
 
     public static void main(String[] args) {

@@ -11,17 +11,16 @@ public class Jugador {
      * @param nombre Nombre del jugador
      */
     public Jugador(int id, String nombre) {
-        // TODO: Jugador
+        this.id = id;
+        this.nombre = nombre;
     }
 
     // region getters y setters
     public int getId(){
-        // TODO: getId
-        return 0;
+        return id;
     }
 
     public String getNombre() {
-        // TODO: getNombre
         return nombre;
     }
     // endregion
@@ -31,8 +30,7 @@ public class Jugador {
      * @return String con el XML del jugador
      */
     public String toXml() {
-        // TODO: toXml
-        return "";
+        return "<jugador id=\"" + id + "\">" + nombre + "</jugador>\n";
     }
 
     public static void main(String[] args) {

@@ -1,7 +1,6 @@
 package edu.masanz.da.lmgi;
 
 import edu.masanz.da.lmgi.utils.Exec;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
